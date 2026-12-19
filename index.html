@@ -173,6 +173,8 @@
           <form class="card" id="register-form" novalidate>
             <h2 data-i18n="registerTitle">Criar seu cadastro</h2>
             <p class="sub" data-i18n="registerSub">É rapidinho: só nome, idioma e data de nascimento. Sem e-mail e sem número de telefone.</p>
+            <button type="button" class="btn btn-block" id="google-login" style="margin-bottom:12px">Entrar com Google</button>
+            <p class="hint" id="login-hint">Entre com Google e depois confirme seu nome, idioma e data de nascimento.</p>
             <label for="reg-name" data-i18n="nameLabel">Seu nome</label>
             <input id="reg-name" type="text" autocomplete="name" maxlength="60" placeholder="Ex.: Maria" />
             <label for="reg-lang" data-i18n="langLabel">Idioma</label>
@@ -185,7 +187,7 @@
             <input id="reg-dob" type="date" autocomplete="bday" />
             <p class="hint" data-i18n="dobHint">Usamos a data só para confirmar que você tem 16 anos ou mais.</p>
             <p class="error" id="register-error" role="alert" hidden></p>
-            <button class="btn btn-block" type="submit" data-i18n="startBtn">Começar a testar</button>
+            <button class="btn btn-block" type="submit" data-i18n="startBtn">Salvar e entrar</button>
           </form>
         </div>
       </section>
@@ -414,7 +416,7 @@
           registerSub:"É rapidinho: só nome, idioma e data de nascimento. Sem e-mail e sem número de telefone.",
           nameLabel:"Seu nome", langLabel:"Idioma", dobLabel:"Data de nascimento",
           dobHint:"Usamos a data só para confirmar que você tem 16 anos ou mais.",
-          startBtn:"Começar a testar",
+          startBtn:"Salvar e entrar",
           errName:"Digite seu nome para continuar.",
           errDob:"Informe sua data de nascimento.",
           errAge:"O CoinNest é para quem tem 16 anos ou mais. Confira a data de nascimento digitada.",
