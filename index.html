@@ -641,6 +641,11 @@
         else { show("welcome"); $("login-hint").textContent="Conta Google conectada. Confirme seu nome, idioma e data de nascimento para começar."; }
       }
       async function initAuth(){
+        sb.auth.onAuthStateChange(async function(event,session){
+          if(session && session.user && (!currentUser || currentUser.id!==session.user.id)){ currentUser=session.user; await loadUserData(); }
+        });
+        var params=new URLSearchParams(window.location.search);
+        if(params.get("code")){ var ex=await sb.auth.exchangeCodeForSession(params.get("code")); if(ex.data && ex.data.session){ currentUser=ex.data.session.user; history.replaceState({},document.title,window.location.pathname); await loadUserData(); return; } }
         var r=await sb.auth.getSession(); currentUser=r.data.session?r.data.session.user:null;
         if(currentUser) await loadUserData(); else { applyLang(); show("welcome"); }
       }
